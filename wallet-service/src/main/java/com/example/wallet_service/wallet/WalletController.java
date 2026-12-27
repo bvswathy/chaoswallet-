@@ -1,5 +1,6 @@
 package com.example.wallet_service.wallet;
 
+import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -10,9 +11,12 @@ import java.util.Map;
 public class WalletController {
 
     private final WalletRepository walletRepository;
+    private final WalletService walletService;
 
-    public WalletController(WalletRepository walletRepository) {
+    public WalletController(WalletRepository walletRepository,
+                            WalletService walletService) {
         this.walletRepository = walletRepository;
+        this.walletService = walletService;
     }
 
     @PostMapping
@@ -27,5 +31,11 @@ public class WalletController {
         return walletRepository.findById(id)
                 .map(ResponseEntity::ok)
                 .orElse(ResponseEntity.notFound().build());
+    }
+
+    @PostMapping("/{id}/deposit")
+    public Wallet deposit(@PathVariable Long id,
+                          @Valid @RequestBody DepositRequest request) {
+        return walletService.deposit(id, request.amount());
     }
 }
