@@ -38,4 +38,8 @@ public class WalletController {
                           @Valid @RequestBody DepositRequest request) {
         return walletService.deposit(id, request.amount());
     }
+    @PostMapping("/transfer")
+    public Transaction transfer(@Valid @RequestBody TransferRequest request) {
+        return walletService.transfer(request);
+    }
 }
