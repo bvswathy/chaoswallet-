@@ -1,0 +1,15 @@
+services:
+  wallet-db:
+    image: postgres:16
+    container_name: wallet-db
+    environment:
+      POSTGRES_DB: wallet_db
+      POSTGRES_USER: wallet
+      POSTGRES_PASSWORD: wallet123
+    ports:
+      - "5432:5432"
+    volumes:
+      - wallet-data:/var/lib/postgresql/data
+
+volumes:
+  wallet-data:
