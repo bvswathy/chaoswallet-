@@ -4,6 +4,7 @@ import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
 import java.util.Map;
 
 @RestController
@@ -38,8 +39,14 @@ public class WalletController {
                           @Valid @RequestBody DepositRequest request) {
         return walletService.deposit(id, request.amount());
     }
+
     @PostMapping("/transfer")
     public Transaction transfer(@Valid @RequestBody TransferRequest request) {
         return walletService.transfer(request);
+    }
+
+    @GetMapping("/{id}/transactions")
+    public List<Transaction> history(@PathVariable Long id) {
+        return walletService.history(id);
     }
 }

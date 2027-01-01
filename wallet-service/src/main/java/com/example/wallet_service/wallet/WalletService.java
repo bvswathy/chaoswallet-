@@ -6,6 +6,7 @@ import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
 
 import java.math.BigDecimal;
+import java.util.List;
 
 @Service
 public class WalletService {
@@ -68,6 +69,16 @@ public class WalletService {
         tx.setStatus("COMPLETED");
         tx.setIdempotencyKey(req.idempotencyKey());
         return transactionRepository.save(tx);
+    }
+
+    @Transactional(readOnly = true)
+    public List<Transaction> history(Long walletId) {
+        if (!walletRepository.existsById(walletId)) {
+            throw new ResponseStatusException(
+                    HttpStatus.NOT_FOUND, "Wallet " + walletId + " not found");
+        }
+        return transactionRepository
+                .findByFromWalletIdOrToWalletIdOrderByIdDesc(walletId, walletId);
     }
 
     private Wallet lockWallet(Long id) {
